@@ -1,0 +1,1515 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USWA PHOTO PORTAL</title>
+    <style>
+        /* ============ CSS CUSTOM PROPERTIES ============ */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #1a1a3e, #24243e);
+            --sidebar-bg: rgba(20, 18, 40, 0.85);
+            --card-bg: #ffffff;
+            --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+            --text-dark: #1e1e2f;
+            --text-light: #f0f0f5;
+            --accent-1: #ff6b9d;
+            --accent-2: #c44dff;
+            --accent-3: #4da6ff;
+            --accent-4: #ffb84d;
+            --gradient-btn-1: linear-gradient(135deg, #ff6b9d, #c44dff);
+            --gradient-btn-2: linear-gradient(135deg, #4da6ff, #6c5ce7);
+            --gradient-hero: linear-gradient(135deg, #ff6b9d, #c44dff, #4da6ff, #6c5ce7);
+            --gradient-card-hover: linear-gradient(135deg, rgba(255, 107, 157, 0.15), rgba(196, 77, 255, 0.15));
+            --border-radius: 16px;
+            --transition-speed: 0.35s;
+            --sidebar-width: 72px;
+            --font-main: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        /* ============ GLOBAL RESET & BASE ============ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-left: var(--sidebar-width);
+            transition: padding-left 0.3s ease;
+        }
+
+        /* ============ FIXED SIDEBAR (LEFT) ============ */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--sidebar-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            z-index: 900;
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 4px 0 30px rgba(0, 0, 0, 0.35);
+            padding: 20px 0;
+        }
+
+        .sidebar-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+            gap: 4px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        .sidebar-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+            z-index: -1;
+        }
+
+        .sidebar-btn--old {
+            background: rgba(255, 107, 157, 0.2);
+            border-color: rgba(255, 107, 157, 0.5);
+        }
+        .sidebar-btn--old::before {
+            background: var(--gradient-btn-1);
+        }
+        .sidebar-btn--old:hover::before {
+            opacity: 1;
+        }
+        .sidebar-btn--old:hover {
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(255, 107, 157, 0.45);
+        }
+
+        .sidebar-btn--settings {
+            background: rgba(77, 166, 255, 0.2);
+            border-color: rgba(77, 166, 255, 0.5);
+        }
+        .sidebar-btn--settings::before {
+            background: var(--gradient-btn-2);
+        }
+        .sidebar-btn--settings:hover::before {
+            opacity: 1;
+        }
+        .sidebar-btn--settings:hover {
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(77, 166, 255, 0.45);
+        }
+
+        .sidebar-icon {
+            font-size: 1.4rem;
+            line-height: 1;
+            position: relative;
+            z-index: 1;
+        }
+        .sidebar-label {
+            position: relative;
+            z-index: 1;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+        }
+
+        /* ============ MAIN CONTENT AREA ============ */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 30px 50px;
+        }
+
+        /* ============ LANDING / HERO SECTION ============ */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeInSlideDown 1s ease-out forwards;
+            position: relative;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--gradient-hero);
+            animation: expandWidth 1.2s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+                opacity: 0;
+            }
+            to {
+                width: 120px;
+                opacity: 1;
+            }
+        }
+
+        .profile-image-wrapper {
+            position: relative;
+            margin-bottom: 28px;
+            animation: fadeInScale 0.9s ease-out 0.2s both;
+        }
+
+        .profile-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: var(--gradient-hero);
+            z-index: -1;
+            animation: spinGlow 4s linear infinite;
+            opacity: 0.8;
+            filter: blur(8px);
+        }
+
+        @keyframes spinGlow {
+            0% {
+                filter: blur(8px) hue-rotate(0deg);
+            }
+            100% {
+                filter: blur(8px) hue-rotate(360deg);
+            }
+        }
+
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.7);
+            display: block;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.06);
+            box-shadow: 0 16px 45px rgba(196, 77, 255, 0.5);
+        }
+
+        .hero-headline {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: var(--gradient-hero);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            animation: fadeInSlideUp 1s ease-out 0.35s both;
+            text-shadow: none;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.65);
+            letter-spacing: 1px;
+            animation: fadeInSlideUp 1s ease-out 0.5s both;
+            font-weight: 400;
+        }
+
+        /* ============ GALLERY SECTION ============ */
+        .gallery-section {
+            padding-top: 20px;
+            animation: fadeIn 1s ease-out 0.7s both;
+        }
+
+        .gallery-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 36px;
+            letter-spacing: 1px;
+            color: #ffffff;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .gallery-section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--gradient-hero);
+            margin: 10px auto 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+            padding: 0 10px;
+        }
+
+        /* ============ STUDENT CARD ============ */
+        .student-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all var(--transition-speed) ease;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInSlideUp 0.6s ease-out both;
+            position: relative;
+            z-index: 1;
+        }
+
+        .student-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(196, 77, 255, 0.25);
+            z-index: 10;
+            background: linear-gradient(180deg, #ffffff 0%, #fdf6ff 100%);
+        }
+
+        .student-card:hover .card-image-wrapper::after {
+            opacity: 1;
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #e8e8f0;
+            cursor: pointer;
+        }
+
+        .card-image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-card-hover);
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .student-card:hover .card-image {
+            transform: scale(1.08);
+        }
+
+        .card-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 3;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .card-download-btn {
+            display: block;
+            text-align: center;
+            margin: 14px 16px 16px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.6px;
+            color: #ffffff;
+            background: var(--gradient-btn-2);
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 4px 15px rgba(77, 166, 255, 0.3);
+        }
+
+        .card-download-btn:hover {
+            background: var(--gradient-btn-1);
+            box-shadow: 0 8px 28px rgba(255, 107, 157, 0.5);
+            transform: translateY(-2px);
+            letter-spacing: 1px;
+        }
+
+        .card-download-btn:active {
+            transform: scale(0.96);
+            transition: transform 0.1s ease;
+        }
+
+        /* ============ STAGGERED ANIMATIONS FOR CARDS ============ */
+        .student-card:nth-child(1) { animation-delay: 0.05s; }
+        .student-card:nth-child(2) { animation-delay: 0.1s; }
+        .student-card:nth-child(3) { animation-delay: 0.15s; }
+        .student-card:nth-child(4) { animation-delay: 0.2s; }
+        .student-card:nth-child(5) { animation-delay: 0.25s; }
+        .student-card:nth-child(6) { animation-delay: 0.3s; }
+        .student-card:nth-child(7) { animation-delay: 0.35s; }
+        .student-card:nth-child(8) { animation-delay: 0.4s; }
+        .student-card:nth-child(9) { animation-delay: 0.45s; }
+        .student-card:nth-child(10) { animation-delay: 0.5s; }
+        .student-card:nth-child(11) { animation-delay: 0.55s; }
+        .student-card:nth-child(12) { animation-delay: 0.6s; }
+        .student-card:nth-child(13) { animation-delay: 0.08s; }
+        .student-card:nth-child(14) { animation-delay: 0.13s; }
+        .student-card:nth-child(15) { animation-delay: 0.18s; }
+        .student-card:nth-child(16) { animation-delay: 0.23s; }
+        .student-card:nth-child(17) { animation-delay: 0.28s; }
+        .student-card:nth-child(18) { animation-delay: 0.33s; }
+        .student-card:nth-child(19) { animation-delay: 0.38s; }
+        .student-card:nth-child(20) { animation-delay: 0.43s; }
+        .student-card:nth-child(21) { animation-delay: 0.48s; }
+        .student-card:nth-child(22) { animation-delay: 0.53s; }
+        .student-card:nth-child(23) { animation-delay: 0.58s; }
+        .student-card:nth-child(24) { animation-delay: 0.63s; }
+        .student-card:nth-child(25) { animation-delay: 0.07s; }
+        .student-card:nth-child(26) { animation-delay: 0.12s; }
+        .student-card:nth-child(27) { animation-delay: 0.17s; }
+        .student-card:nth-child(28) { animation-delay: 0.22s; }
+        .student-card:nth-child(29) { animation-delay: 0.27s; }
+        .student-card:nth-child(30) { animation-delay: 0.32s; }
+        .student-card:nth-child(31) { animation-delay: 0.37s; }
+        .student-card:nth-child(32) { animation-delay: 0.42s; }
+        .student-card:nth-child(33) { animation-delay: 0.47s; }
+
+        /* ============ OLD GALLERY SECTION ============ */
+        .old-gallery-section {
+            padding-top: 60px;
+            animation: fadeIn 1s ease-out 0.7s both;
+        }
+
+        .old-gallery-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 36px;
+            letter-spacing: 1px;
+            color: #ffb84d;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .old-gallery-section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            border-radius: 3px;
+            background: linear-gradient(135deg, #ffb84d, #ff6b9d);
+            margin: 10px auto 0;
+        }
+
+        .old-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+            padding: 0 10px;
+        }
+
+        /* ============ SETTINGS OVERLAY (CSS :target) ============ */
+        .settings-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .settings-overlay:target {
+            display: flex;
+        }
+
+        .settings-panel {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px 36px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: var(--text-dark);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.7) translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .settings-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            text-decoration: none;
+            font-size: 1.8rem;
+            color: #888;
+            font-weight: 300;
+            transition: color 0.25s ease, transform 0.25s ease;
+            line-height: 1;
+        }
+
+        .settings-close:hover {
+            color: #e74c3c;
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .settings-user-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #c44dff;
+            margin-bottom: 16px;
+            animation: bounceIn 0.6s ease-out 0.1s both;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .settings-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #2d2d44;
+            letter-spacing: 0.5px;
+        }
+
+        .settings-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            animation: fadeInSlideUp 0.6s ease-out both;
+        }
+
+        .dashboard-card:nth-child(1) { animation-delay: 0.1s; }
+        .dashboard-card:nth-child(2) { animation-delay: 0.2s; }
+        .dashboard-card:nth-child(3) { animation-delay: 0.3s; }
+        .dashboard-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .dashboard-card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-card-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .dashboard-card-label {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .settings-info {
+            background: #f8f9fc;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 0 auto;
+            text-align: left;
+            border: 1px solid #e8ecf2;
+        }
+
+        .settings-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e8ecf2;
+            font-size: 0.95rem;
+        }
+        .settings-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .settings-info-label {
+            font-weight: 600;
+            color: #666;
+            letter-spacing: 0.3px;
+        }
+        .settings-info-value {
+            font-weight: 700;
+            color: #2d2d44;
+            background: linear-gradient(135deg, #c44dff, #4da6ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        /* ============ KEYFRAMES ============ */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ============ RESPONSIVE DESIGN ============ */
+        @media (max-width: 1024px) {
+            .gallery-grid,
+            .old-gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 18px;
+            }
+            .hero-headline {
+                font-size: clamp(1.8rem, 4vw, 3rem);
+            }
+            .profile-image {
+                width: 110px;
+                height: 110px;
+            }
+            .settings-dashboard {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --sidebar-width: 0px;
+            }
+            body {
+                padding-left: 0;
+                padding-bottom: 75px;
+            }
+
+            .sidebar {
+                top: auto;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 64px;
+                flex-direction: row;
+                justify-content: center;
+                gap: 16px;
+                border-right: none;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+                padding: 0 16px;
+                box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35);
+                border-radius: 0;
+                background: rgba(20, 18, 40, 0.9);
+            }
+            .sidebar-btn {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                font-size: 0.6rem;
+                gap: 2px;
+            }
+            .sidebar-icon {
+                font-size: 1.2rem;
+            }
+            .sidebar-label {
+                font-size: 0.55rem;
+            }
+
+            .main-content {
+                padding: 15px 16px 30px;
+            }
+            .hero-section {
+                min-height: 50vh;
+                padding: 30px 15px;
+            }
+            .gallery-grid,
+            .old-gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 12px;
+                padding: 0 4px;
+            }
+            .card-download-btn {
+                margin: 10px 10px 12px;
+                padding: 10px 14px;
+                font-size: 0.78rem;
+                border-radius: 24px;
+            }
+            .card-label {
+                font-size: 0.68rem;
+                padding: 3px 8px;
+                top: 6px;
+                left: 6px;
+            }
+            .settings-panel {
+                padding: 28px 20px;
+                max-width: 90%;
+            }
+            .profile-image {
+                width: 90px;
+                height: 90px;
+            }
+            .settings-dashboard {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid,
+            .old-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .hero-headline {
+                font-size: 1.6rem;
+                letter-spacing: 1px;
+            }
+            .hero-subtitle {
+                font-size: 0.85rem;
+            }
+            .card-download-btn {
+                font-size: 0.7rem;
+                padding: 8px 10px;
+                margin: 8px 6px 10px;
+                letter-spacing: 0.3px;
+            }
+            .card-label {
+                font-size: 0.6rem;
+                padding: 2px 6px;
+            }
+            .sidebar {
+                height: 56px;
+                gap: 10px;
+            }
+            .sidebar-btn {
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+            }
+            .sidebar-icon {
+                font-size: 1rem;
+            }
+            .sidebar-label {
+                font-size: 0.5rem;
+            }
+            body {
+                padding-bottom: 65px;
+            }
+            .settings-dashboard {
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .dashboard-card {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ FIXED SIDEBAR (LEFT on desktop, BOTTOM on mobile) ============ -->
+    <aside class="sidebar" aria-label="Sidebar navigation">
+        <!-- Old Gallery button -->
+        <a href="#old-gallery" class="sidebar-btn sidebar-btn--old" title="Old Gallery">
+            <span class="sidebar-icon">🖼️</span>
+            <span class="sidebar-label">Old<br>Gallery</span>
+        </a>
+        <!-- Settings button (opens overlay via :target) -->
+        <a href="#settings" class="sidebar-btn sidebar-btn--settings" title="Settings">
+            <span class="sidebar-icon">⚙️</span>
+            <span class="sidebar-label">Settings</span>
+        </a>
+    </aside>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main class="main-content">
+
+        <!-- ===== LANDING / HERO SECTION ===== -->
+        <section class="hero-section" id="home">
+            <div class="profile-image-wrapper">
+                <img
+                class="profile-image"
+                src="uswa.jpg"
+                alt="USWA Profile Photo"
+                loading="eager"
+                width="140"
+                height="140"
+                >
+            </div>
+            <h1 class="hero-headline">USWA PHOTO PORTAL</h1>
+            <p class="hero-subtitle">✨ A vibrant collection of student memories ✨</p>
+        </section>
+
+        <!-- ===== GALLERY SECTION ===== -->
+        <section class="gallery-section" id="gallery">
+            <h2>📷 Student Gallery</h2>
+            <div class="gallery-grid">
+
+                <!-- Student Card 1 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 1</span>
+                        <img class="card-image" src="abrar.jpg" alt="Student 1" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="abrar.jpg" download="student1.jpg" title="Download student1.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 2 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 2</span>
+                        <img class="card-image" src="adilkk.jpg" alt="Student 2" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="adilkk.jpg" download="student2.jpg" title="Download student2.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 3 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 3</span>
+                        <img class="card-image" src="adilkm.jpg" alt="Student 3" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="adilkm.jpg" download="student3.jpg" title="Download student3.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 4 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 4</span>
+                        <img class="card-image" src="adilm.jpg" alt="Student 4" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="adilm.jpg" download="student4.jpg" title="Download student4.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 5 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 5</span>
+                        <img class="card-image" src="adilshahzad.jpg" alt="Student 5" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="adilshahzad.jpg" download="student5.jpg" title="Download student5.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 6 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 6</span>
+                        <img class="card-image" src="ameenfathah.jpg" alt="Student 6" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ameenfathah.jpg" download="student6.jpg" title="Download student6.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 7 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 7</span>
+                        <img class="card-image" src="ameenp.jpg" alt="Student 7" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ameenp.jpg" download="student7.jpg" title="Download student7.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 8 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 8</span>
+                        <img class="card-image" src="ammar.jpg" alt="Student 8" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ammar.jpg" download="student8.jpg" title="Download student8.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 9 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 9</span>
+                        <img class="card-image" src="ansilps.jpg" alt="Student 9" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ansilps.jpg" download="student9.jpg" title="Download student9.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 10 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 10</span>
+                        <img class="card-image" src="ashfaqap.jpg" alt="Student 10" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ashfaqap.jpg" download="student10.jpg" title="Download student10.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 11 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 11</span>
+                        <img class="card-image" src="ashmil.jpg" alt="Student 11" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ashmil.jpg" download="student11.jpg" title="Download student11.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 12 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 12</span>
+                        <img class="card-image" src="asifsavad.jpg" alt="Student 12" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="asifsavad.jpg" download="student12.jpg" title="Download student12.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 13 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 13</span>
+                        <img class="card-image" src="danishat.jpg" alt="Student 13" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="danishat.jpg" download="student13.jpg" title="Download student13.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 14 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 14</span>
+                        <img class="card-image" src="fadhiltk.jpg" alt="Student 14" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="fadhiltk.jpg" download="student14.jpg" title="Download student14.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 15 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 15</span>
+                        <img class="card-image" src="fairoozrahman.jpg" alt="Student 15" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="fairoozrahman.jpg" download="student15.jpg" title="Download student15.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 16 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 16</span>
+                        <img class="card-image" src="hamdanp.jpg" alt="Student 16" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="hamdanp.jpg" download="student16.jpg" title="Download student16.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 17 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 17</span>
+                        <img class="card-image" src="hasan.jpg" alt="Student 17" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="hasan.jpg" download="student17.jpg" title="Download student17.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 18 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 18</span>
+                        <img class="card-image" src="hibathurahman.jpg" alt="Student 18" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="hibathurahman.jpg" download="student18.jpg" title="Download student18.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 19 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 19</span>
+                        <img class="card-image" src="ismaeelts.jpg" alt="Student 19" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ismaeelts.jpg" download="student19.jpg" title="Download student19.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 20 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 20</span>
+                        <img class="card-image" src="ismayilek.jpg" alt="Student 20" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ismayilek.jpg" download="student20.jpg" title="Download student20.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 21 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 21</span>
+                        <img class="card-image" src="jalal.jpg" alt="Student 21" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="jalal.jpg" download="student21.jpg" title="Download student21.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 22 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 22</span>
+                        <img class="card-image" src="jamshidps.jpg" alt="Student 22" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="jamshidps.jpg" download="student22.jpg" title="Download student22.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 23 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 23</span>
+                        <img class="card-image" src="jiyad.jpg" alt="Student 23" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="jiyad.jpg" download="student23.jpg" title="Download student23.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 24 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 24</span>
+                        <img class="card-image" src="mirshadmp.jpg" alt="Student 24" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="mirshadmp.jpg" download="student24.jpg" title="Download student24.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 25 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 25</span>
+                        <img class="card-image" src="musthafams.jpg" alt="Student 25" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="musthafams.jpg" download="student25.jpg" title="Download student25.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 26 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 26</span>
+                        <img class="card-image" src="naseef.jpg" alt="Student 26" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="naseef.jpg" download="student26.jpg" title="Download student26.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 27 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 27</span>
+                        <img class="card-image" src="niyas.jpg" alt="Student 27" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="niyas.jpg" download="student27.jpg" title="Download student27.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 28 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 28</span>
+                        <img class="card-image" src="sabeeh-ek.jpg" alt="Student 28" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="sabeeh-ek.jpg" download="student28.jpg" title="Download student28.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 29 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 29</span>
+                        <img class="card-image" src="sahilts.jpg" alt="Student 29" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="sahilts.jpg" download="student29.jpg" title="Download student29.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 30 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 30</span>
+                        <img class="card-image" src="suhailph.jpg" alt="Student 30" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="suhailph.jpg" download="student30.jpg" title="Download student30.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 31 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 31</span>
+                        <img class="card-image" src="thoufeeque.jpg" alt="Student 31" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="thoufeeque.jpg" download="student31.jpg" title="Download student31.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 32 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 32</span>
+                        <img class="card-image" src="shayanes.jpg" alt="Student 32" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="shayanes.jpg" download="student32.jpg" title="Download student32.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Student Card 33 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Student 33</span>
+                        <img class="card-image" src="shibin.jpg" alt="Student 33" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="shibin.jpg" download="student33.jpg" title="Download student33.jpg">⬇ Download</a>
+                </div>
+
+            </div><!-- .gallery-grid -->
+        </section>
+
+        <!-- ===== OLD GALLERY SECTION ===== -->
+        <section class="old-gallery-section" id="old-gallery">
+            <h2>🕰️ Old Gallery Collection</h2>
+            <div class="old-gallery-grid">
+
+                <!-- Old Student Card 1 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 1</span>
+                        <img class="card-image" src="abrar-1.jpg" alt="Old Photo 1" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="abrar-1.jpg" download="oldphoto1.jpg" title="Download oldphoto1.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 2 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 2</span>
+                        <img class="card-image" src="ashmil-1.jpg" alt="Old Photo 2" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ashmil-1le.jpg" download="oldphoto2.jpg" title="Download oldphoto2.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 3 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 3</span>
+                        <img class="card-image" src="ismaeek-1.jpg" alt="Old Photo 3" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ismaeek-1.jpg" download="oldphoto3.jpg" title="Download oldphoto3.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 4 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 4</span>
+                        <img class="card-image" src="jamshi-1.jpg" alt="Old Photo 4" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="jamshi-1.jpg" download="oldphoto4.jpg" title="Download oldphoto4.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 5 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 5</span>
+                        <img class="card-image" src="jiyad-1.jpg" alt="Old Photo 5" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="jiyad-1.jpg" download="oldphoto5.jpg" title="Download oldphoto5.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 6 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 6</span>
+                        <img class="card-image" src="mirshad-1.jpg" alt="Old Photo 6" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="mirshad-1.jpg" download="oldphoto6.jpg" title="Download oldphoto6.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 7 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 7</span>
+                        <img class="card-image" src="niyas-1.jpg" alt="Old Photo 7" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="niyas-1.jpg" download="oldphoto7.jpg" title="Download oldphoto7.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 8 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 8</span>
+                        <img class="card-image" src="riyad-1.jpg" alt="Old Photo 8" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="riyad-1.jpg" download="oldphoto8.jpg" title="Download oldphoto8.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 9 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 9</span>
+                        <img class="card-image" src="sahil-1.jpg" alt="Old Photo 9" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="sahil-1.jpg" download="oldphoto9.jpg" title="Download oldphoto9.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 10 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 10</span>
+                        <img class="card-image" src="shayan-1.jpg" alt="Old Photo 10" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="shayan-1.jpg" download="oldphoto10.jpg" title="Download oldphoto10.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 11 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 11</span>
+                        <img class="card-image" src="ts-1.jpg" alt="Old Photo 11" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="ts-1.jpg" download="oldphoto11.jpg" title="Download oldphoto11.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 12 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 12</span>
+                        <img class="card-image" src="old12.jpg" alt="Old Photo 12" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old12.jpg" download="oldphoto12.jpg" title="Download oldphoto12.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 13 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 13</span>
+                        <img class="card-image" src="old13.jpg" alt="Old Photo 13" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old13.jpg" download="oldphoto13.jpg" title="Download oldphoto13.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 14 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 14</span>
+                        <img class="card-image" src="old14.jpg" alt="Old Photo 14" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old14.jpg" download="oldphoto14.jpg" title="Download oldphoto14.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 15 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 15</span>
+                        <img class="card-image" src="old15.jpg" alt="Old Photo 15" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old15.jpg" download="oldphoto15.jpg" title="Download oldphoto15.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 16 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 16</span>
+                        <img class="card-image" src="old16.jpg" alt="Old Photo 16" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old16.jpg" download="oldphoto16.jpg" title="Download oldphoto16.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 17 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 17</span>
+                        <img class="card-image" src="old17.jpg" alt="Old Photo 17" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old17.jpg" download="oldphoto17.jpg" title="Download oldphoto17.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 18 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 18</span>
+                        <img class="card-image" src="old18.jpg" alt="Old Photo 18" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old18.jpg" download="oldphoto18.jpg" title="Download oldphoto18.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 19 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 19</span>
+                        <img class="card-image" src="old19.jpg" alt="Old Photo 19" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old19.jpg" download="oldphoto19.jpg" title="Download oldphoto19.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 20 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 20</span>
+                        <img class="card-image" src="old20.jpg" alt="Old Photo 20" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old20.jpg" download="oldphoto20.jpg" title="Download oldphoto20.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 21 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 21</span>
+                        <img class="card-image" src="old21.jpg" alt="Old Photo 21" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old21.jpg" download="oldphoto21.jpg" title="Download oldphoto21.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 22 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 22</span>
+                        <img class="card-image" src="old22.jpg" alt="Old Photo 22" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old22.jpg" download="oldphoto22.jpg" title="Download oldphoto22.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 23 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 23</span>
+                        <img class="card-image" src="old23.jpg" alt="Old Photo 23" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old23.jpg" download="oldphoto23.jpg" title="Download oldphoto23.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 24 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 24</span>
+                        <img class="card-image" src="old24.jpg" alt="Old Photo 24" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old24.jpg" download="oldphoto24.jpg" title="Download oldphoto24.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 25 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 25</span>
+                        <img class="card-image" src="old25.jpg" alt="Old Photo 25" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old25.jpg" download="oldphoto25.jpg" title="Download oldphoto25.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 26 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 26</span>
+                        <img class="card-image" src="old26.jpg" alt="Old Photo 26" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old26.jpg" download="oldphoto26.jpg" title="Download oldphoto26.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 27 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 27</span>
+                        <img class="card-image" src="old27.jpg" alt="Old Photo 27" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old27.jpg" download="oldphoto27.jpg" title="Download oldphoto27.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 28 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 28</span>
+                        <img class="card-image" src="old28.jpg" alt="Old Photo 28" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old28.jpg" download="oldphoto28.jpg" title="Download oldphoto28.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 29 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 29</span>
+                        <img class="card-image" src="old29.jpg" alt="Old Photo 29" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old29.jpg" download="oldphoto29.jpg" title="Download oldphoto29.jpg">⬇ Download</a>
+                </div>
+
+                <!-- Old Student Card 30 -->
+                <div class="student-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-label">Old Pic 30</span>
+                        <img class="card-image" src="old30.jpg" alt="Old Photo 30" loading="lazy" width="400" height="400">
+                    </div>
+                    <a class="card-download-btn" href="old30.jpg" download="oldphoto30.jpg" title="Download oldphoto30.jpg">⬇ Download</a>
+                </div>
+
+            </div><!-- .old-gallery-grid -->
+        </section>
+
+    </main>
+
+    <!-- ============ SETTINGS OVERLAY (shown when URL hash = #settings) ============ -->
+    <div class="settings-overlay" id="settings" aria-label="Settings panel" role="dialog">
+        <div class="settings-panel">
+            <a href="#" class="settings-close" title="Close settings" aria-label="Close">&times;</a>
+
+            <!-- User Photo in Settings -->
+            <img 
+                class="settings-user-photo" 
+                src="ismayilek.jpg" 
+                alt="Ismayil Photo"
+                width="100"
+                height="100"
+                onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23c44dff%22/%3E%3Ctext x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2240%22%3E👤%3C/text%3E%3C/svg%3E'"
+            >
+
+            <h3 class="settings-title">User Dashboard</h3>
+
+            <!-- Dashboard Cards -->
+            <div class="settings-dashboard">
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">📸</div>
+                    <div class="dashboard-card-value">33</div>
+                    <div class="dashboard-card-label">Total Photos</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">🕰️</div>
+                    <div class="dashboard-card-value">30</div>
+                    <div class="dashboard-card-label">Old Gallery</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">⬇️</div>
+                    <div class="dashboard-card-value">63</div>
+                    <div class="dashboard-card-label">Total Images</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="dashboard-card-icon">⭐</div>
+                    <div class="dashboard-card-value">USWA</div>
+                    <div class="dashboard-card-label">Portal Status</div>
+                </div>
+            </div>
+
+            <!-- User Information -->
+            <div class="settings-info">
+                <div class="settings-info-row">
+                    <span class="settings-info-label">Username:</span>
+                    <span class="settings-info-value">ismayil ek</span>
+                </div>
+                <div class="settings-info-row">
+                    <span class="settings-info-label">Admission Number:</span>
+                    <span class="settings-info-value">643</span>
+                </div>
+                <div class="settings-info-row">
+                    <span class="settings-info-label">Role:</span>
+                    <span class="settings-info-value">Administrator</span>
+                </div>
+                <div class="settings-info-row">
+                    <span class="settings-info-label">Member Since:</span>
+                    <span class="settings-info-value">2024</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
